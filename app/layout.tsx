@@ -133,7 +133,10 @@ const structuredData = {
         { "@type": "Person", name: "Tiancai Wang" },
       ],
       datePublished: "2026",
-      url: "https://arxiv.org/abs/2607.03387",
+      url: "https://doi.org/10.1109/IROS61738.2026.11777310",
+      identifier: "https://doi.org/10.1109/IROS61738.2026.11777310",
+      pageStart: "7145",
+      pageEnd: "7152",
       sameAs: "https://arxiv.org/abs/2607.03387",
       isPartOf: {
         "@type": "CreativeWork",
