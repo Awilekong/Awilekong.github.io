@@ -51,21 +51,24 @@ const publicationGroups: { id: string; title: string; papers: Publication[] }[] 
           </>
         ),
         venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026",
-        note: "Accepted",
         abstract:
           "ResTacVLA reformulates touch as the residual between visual expectation and physical sensation. Predictive-coding-inspired contact primitives and a surprise-aware gate help VLA policies prioritize tactile information during visually ambiguous contact phases.",
         citation:
-          'Pengwei Zhang, Bin Xie, Xinpan Meng, Xinyu Guo, Ce Hao, Fang Deng, Long Cheng, and Tiancai Wang. "Feeling the Unexpected: ResTacVLA for Contact-Rich Manipulation via Residual Tactile Representation." IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026.',
+          'Pengwei Zhang, Bin Xie, Xinpan Meng, Xinyu Guo, Ce Hao, Fang Deng, Long Cheng, and Tiancai Wang. "Feeling the Unexpected: ResTacVLA for Contact-Rich Manipulation via Residual Tactile Representation." 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 7145–7152. DOI: 10.1109/IROS61738.2026.11777310.',
         bibtex: `@inproceedings{zhang2026restacvla,
   title={Feeling the Unexpected: ResTacVLA for Contact-Rich Manipulation via Residual Tactile Representation},
   author={Zhang, Pengwei and Xie, Bin and Meng, Xinpan and Guo, Xinyu and Hao, Ce and Deng, Fang and Cheng, Long and Wang, Tiancai},
-  booktitle={IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
-  year={2026}
+  booktitle={2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year={2026},
+  pages={7145--7152},
+  publisher={IEEE},
+  doi={10.1109/IROS61738.2026.11777310},
+  url={https://doi.org/10.1109/IROS61738.2026.11777310}
 }`,
         links: [
           { label: "Paper", href: "https://arxiv.org/abs/2607.03387" },
           { label: "Project", href: "https://awilekong.github.io/ResTacVLA/" },
-          { label: "BibTeX", href: "https://arxiv.org/bibtex/2607.03387" },
+          { label: "DOI", href: "https://doi.org/10.1109/IROS61738.2026.11777310" },
         ],
       },
       {
