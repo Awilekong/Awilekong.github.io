@@ -38,10 +38,10 @@ const publicationGroups: { id: string; title: string; papers: Publication[] }[] 
         id: "finest",
         badge: "arXiv 2026",
         badgeColor: "#345f8a",
-        image: "/finest-tasks.webp",
+        image: "/finest-overview.webp",
         imageWidth: 2600,
-        imageHeight: 1236,
-        imageAlt: "FINEST paper Figure 2: ten insertion tasks across peg-in-hole, connector, charger, and gear assembly suites",
+        imageHeight: 917,
+        imageAlt: "FINEST paper Figure 1: benchmark tasks, exploratory demonstrations, policy comparisons, and real-world validation",
         title:
           "FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback",
         authors: (

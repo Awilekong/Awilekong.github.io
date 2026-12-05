@@ -144,7 +144,7 @@ const structuredData = {
       sameAs: "https://awilekong.github.io/FINEST-Paper/",
       identifier: "arXiv:2612.04960",
       creativeWorkStatus: "Preprint",
-      image: `${siteUrl}/finest-tasks.webp`,
+      image: `${siteUrl}/finest-overview.webp`,
       isPartOf: {
         "@type": "CreativeWork",
         name: "arXiv",
