@@ -35,6 +35,44 @@ const publicationGroups: { id: string; title: string; papers: Publication[] }[] 
     title: "First-author Papers",
     papers: [
       {
+        id: "finest",
+        badge: "arXiv 2026",
+        badgeColor: "#345f8a",
+        image: "/finest-tasks.webp",
+        imageWidth: 2600,
+        imageHeight: 1236,
+        imageAlt: "FINEST paper Figure 2: ten insertion tasks across peg-in-hole, connector, charger, and gear assembly suites",
+        title:
+          "FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback",
+        authors: (
+          <>
+            <strong>Pengwei Zhang</strong>, Weigang Xue, Shangxuan Zhang, Kailin
+            Lyu, Mengyang Li, Yongwei Zhang, Yongen Zhao, Yiman Li, Jiazhe Wei,
+            Xinpan Meng, Zhenghua Ma, Fang Deng, Hao Sun, Ce Hao, and Long Cheng
+          </>
+        ),
+        venue: "arXiv preprint arXiv:2612.04960, 2026",
+        abstract:
+          "FINEST benchmarks submillimeter robotic insertion with controllable exploratory demonstrations and a unified force–torque interface. Across ten tasks and five policy baselines, exploratory demonstrations improve precision insertion, while force feedback provides complementary gains and reduces contact loads. Real-robot experiments confirm the same complementary effect.",
+        citation:
+          'Pengwei Zhang, Weigang Xue, Shangxuan Zhang, Kailin Lyu, Mengyang Li, Yongwei Zhang, Yongen Zhao, Yiman Li, Jiazhe Wei, Xinpan Meng, Zhenghua Ma, Fang Deng, Hao Sun, Ce Hao, and Long Cheng. "FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback." arXiv preprint arXiv:2612.04960, 2026. https://arxiv.org/abs/2612.04960.',
+        bibtex: `@misc{zhang2026finestbenchmarksubmillimeterrobotic,
+  title={FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback},
+  author={Pengwei Zhang and Weigang Xue and Shangxuan Zhang and Kailin Lyu and Mengyang Li and Yongwei Zhang and Yongen Zhao and Yiman Li and Jiazhe Wei and Xinpan Meng and Zhenghua Ma and Fang Deng and Hao Sun and Ce Hao and Long Cheng},
+  year={2026},
+  eprint={2612.04960},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.04960}
+}`,
+        links: [
+          { label: "Paper", href: "https://arxiv.org/abs/2612.04960" },
+          { label: "Project", href: "https://awilekong.github.io/FINEST-Paper/" },
+          { label: "Code", href: "https://github.com/Awilekong/FINEST" },
+          { label: "BibTeX", href: "https://arxiv.org/bibtex/2612.04960" },
+        ],
+      },
+      {
         id: "restacvla",
         badge: "IROS 2026",
         badgeColor: "#00369f",
@@ -323,6 +361,24 @@ const publicationGroups: { id: string; title: string; papers: Publication[] }[] 
 ];
 
 const news = [
+  {
+    date: "Dec 2026",
+    dateTime: "2026-12-03",
+    content: (
+      <>
+        <a
+          href="https://awilekong.github.io/FINEST-Paper/"
+          target="_blank"
+          rel="noreferrer"
+          data-analytics-event="news-finest"
+        >
+          FINEST
+        </a>{" "}
+        is now on arXiv: a benchmark for submillimeter robotic insertion with
+        exploratory demonstrations and force feedback.
+      </>
+    ),
+  },
   {
     date: "Oct 2026",
     dateTime: "2026-10",
