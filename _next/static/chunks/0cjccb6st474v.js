@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,58829,t=>{"use strict";var i=t.i(43476),n=t.i(84828);t.s(["default",0,function({label:t}){return(0,i.jsxs)("button",{type:"button",className:"cv-control",onClick:()=>window.print(),children:[(0,i.jsx)(n.FaPrint,{"aria-hidden":"true"})," ",t]})}])}]);
