@@ -140,17 +140,6 @@ export default function CVPage() {
         </CvEntry>
       </section>
 
-      <section className="cv-section" id="peer-review">
-        <h2>Peer Review</h2>
-        <CvEntry title="Conference reviewer">
-          IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)<br />
-          IEEE International Conference on Robotics and Automation (ICRA)
-        </CvEntry>
-        <CvEntry title="Journal reviewer">
-          IEEE Robotics and Automation Letters (RA-L)
-        </CvEntry>
-      </section>
-
       <section className="cv-section" id="media">
         <h2>Selected Media Coverage</h2>
         <CvEntry title="Robots Are Learning to Feel" date="Sep 2026">
@@ -161,6 +150,17 @@ export default function CVPage() {
         </CvEntry>
         <CvEntry title="Undergraduate research and service at Beijing Jiaotong University" date="Jul 2024">
           Beijing Daily · Student profile by Beijing Jiaotong University.
+        </CvEntry>
+      </section>
+
+      <section className="cv-section" id="peer-review">
+        <h2>Peer Review</h2>
+        <CvEntry title="Conference reviewer">
+          IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)<br />
+          IEEE International Conference on Robotics and Automation (ICRA)
+        </CvEntry>
+        <CvEntry title="Journal reviewer">
+          IEEE Robotics and Automation Letters (RA-L)
         </CvEntry>
       </section>
 

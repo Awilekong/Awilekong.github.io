@@ -278,7 +278,7 @@ test("renders the English academic CV with the homepage bibliography", async () 
   assert.doesNotMatch(main, /\p{Script=Han}/u);
   assert.deepEqual([...main.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]), [
     "Research Interests", "Education &amp; Training", "Publications", "Research Projects",
-    "Honors &amp; Awards", "Peer Review", "Selected Media Coverage", "University Service",
+    "Honors &amp; Awards", "Selected Media Coverage", "Peer Review", "University Service",
   ]);
   const review = main.match(/<section class="cv-section" id="peer-review">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(review);
