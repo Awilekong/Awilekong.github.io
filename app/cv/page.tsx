@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { CvDocument, CvEntry } from "./CvDocument";
 import { publicationGroups, type Publication } from "../publications";
-import PrintCvButton from "./PrintCvButton";
-import "./cv.css";
 
 const cvTitle = "Curriculum Vitae | Pengwei Zhang";
 const cvDescription =
@@ -38,37 +36,13 @@ const publicationSections: { title: string; kinds: Publication["kind"][] }[] = [
   { title: "Preprints & Technical Reports", kinds: ["preprint", "report"] },
 ];
 
-function CvEntry({
-  title, date, children,
-}: {
-  title: string;
-  date?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="cv-entry">
-      <div>
-        <strong>{title}</strong>
-        {children && <p>{children}</p>}
-      </div>
-      {date && <span className="cv-date">{date}</span>}
-    </div>
-  );
-}
-
 export default function CVPage() {
   return (
-    <main className="page-shell cv-page">
-      <header className="cv-header">
-        <div className="cv-heading-row">
-          <p className="cv-label">Curriculum Vitae</p>
-          <PrintCvButton />
-        </div>
-        <h1>Pengwei Zhang</h1>
-        <p className="cv-position">Ph.D. Student · Institute of Automation, Chinese Academy of Sciences</p>
-        <p className="cv-email">zhangpengwei2024@ia.ac.cn</p>
-      </header>
-
+    <CvDocument
+      version="en"
+      name="Pengwei Zhang"
+      position="Ph.D. Student · Institute of Automation, Chinese Academy of Sciences"
+    >
       <section className="cv-section" id="research">
         <h2>Research Interests</h2>
         <p>
@@ -171,6 +145,6 @@ export default function CVPage() {
           The team received the university’s second prize for volunteer service in 2022.
         </CvEntry>
       </section>
-    </main>
+    </CvDocument>
   );
 }

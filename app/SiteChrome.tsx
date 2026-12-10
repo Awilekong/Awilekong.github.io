@@ -23,7 +23,7 @@ export default function SiteChrome() {
   const isRestoringRef = useRef(false);
   const normalizedPathname =
     pathname === "/" ? pathname : pathname.replace(/\/+$/, "");
-  const isCv = normalizedPathname === "/cv";
+  const isCv = normalizedPathname === "/cv" || normalizedPathname.startsWith("/cv/");
 
   useEffect(() => {
     let savedTheme: string | null = null;

@@ -284,9 +284,11 @@ test("renders the English academic CV with the homepage bibliography", async () 
   assert.ok(review);
   assert.match(review, /Conference reviewer[\s\S]*\(IROS\)[\s\S]*\(ICRA\)/);
   assert.match(review, /Journal reviewer[\s\S]*IEEE Robotics and Automation Letters \(RA-L\)/);
-  assert.doesNotMatch(html, /<(?:a|nav)\b/i);
+  assert.doesNotMatch(main, /<(?:a|nav)\b/i);
+  assert.doesNotMatch(html, /<nav\b/i);
   assert.match(main, /zhangpengwei2024@ia\.ac\.cn/);
-  assert.match(main, /Print \/ Save PDF/);
+  assert.match(html, /href="\/cv\/zh\/"/);
+  assert.match(html, /href="\/downloads\/Pengwei-Zhang-CV\.pdf" download/);
 
   const home = await (await render()).text();
   const homeTitles = [...home.matchAll(/<h4>([^<]+)<\/h4>/g)].map((match) => match[1]);
@@ -299,6 +301,21 @@ test("renders the English academic CV with the homepage bibliography", async () 
     html,
     /<link rel="canonical" href="https:\/\/awilekong\.github\.io\/cv\/"\/>/i,
   );
+});
+
+test("serves a separate Chinese résumé with its own download", async () => {
+  const response = await render("/cv/zh");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main);
+  assert.match(main, /<h1>张鹏伟<\/h1>/);
+  assert.match(main, /<h2>代表项目与成果<\/h2>/);
+  assert.match(main, /arXiv 预印本/);
+  assert.doesNotMatch(main, /<(?:nav|a)\b/);
+  assert.doesNotMatch(html, /<nav\b/);
+  assert.match(html, /href="\/cv\/"/);
+  assert.match(html, /href="\/downloads\/Zhang-Pengwei-Resume-ZH\.pdf" download/);
 });
 
 test("publishes crawler discovery files", async () => {

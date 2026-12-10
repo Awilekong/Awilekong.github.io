@@ -26,7 +26,16 @@ npm install
 npm run dev
 ```
 
-Run `GITHUB_ACTIONS=true npm run build:pages` to export the static site to `out/`.
+Edit the English academic CV in `app/cv/page.tsx` and the one-page Chinese
+research résumé in `app/cv/zh/page.tsx`. The English bibliography uses
+`app/publications.tsx`. Both documents share the same email and controls in
+`app/cv/CvDocument.tsx`.
+
+Run `npm run build:pages` to export the site to `out/` and regenerate both PDF
+downloads from the rendered pages. The export uses Python 3, Chrome or Chromium
+(`CHROME_BIN` can specify the executable), and a Simplified Chinese font such
+as PingFang SC or Noto Sans CJK SC. The PDFs under `public/downloads/` are
+generated copies for local previews and should be committed with content changes.
 
 GitHub Pages uses **Deploy from a branch**, with `gh-pages` and `/` as its
 publishing source. To publish an update, copy the contents of `out/` into a
