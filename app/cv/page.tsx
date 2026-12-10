@@ -78,8 +78,9 @@ export default function CVPage() {
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#honors">Honors</a>
-        <a href="#service">Service</a>
+        <a href="#peer-review">Peer Review</a>
         <a href="#media">Media</a>
+        <a href="#service">University Service</a>
       </nav>
 
       <section className="cv-section" id="research">
@@ -156,11 +157,14 @@ export default function CVPage() {
         </CvEntry>
       </section>
 
-      <section className="cv-section" id="service">
-        <h2>University Service</h2>
-        <CvEntry title="Student volunteer team lead, Beijing Jiaotong University">
-          Coordinated volunteers for Winter Olympics activities and alumni events.
-          The team received the university’s second prize for volunteer service in 2022.
+      <section className="cv-section" id="peer-review">
+        <h2>Peer Review</h2>
+        <CvEntry title="Conference reviewer">
+          IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)<br />
+          IEEE International Conference on Robotics and Automation (ICRA)
+        </CvEntry>
+        <CvEntry title="Journal reviewer">
+          IEEE Robotics and Automation Letters (RA-L)
         </CvEntry>
       </section>
 
@@ -174,6 +178,14 @@ export default function CVPage() {
         </CvEntry>
         <CvEntry title={<a href="https://peking.bjd.com.cn/content/s669a55f0e4b064178156eac7.html">Undergraduate research and service at Beijing Jiaotong University</a>} date="Jul 2024">
           Beijing Daily · Student profile by Beijing Jiaotong University.
+        </CvEntry>
+      </section>
+
+      <section className="cv-section" id="service">
+        <h2>University Service</h2>
+        <CvEntry title="Student volunteer team lead, Beijing Jiaotong University">
+          Coordinated volunteers for Winter Olympics activities and alumni events.
+          The team received the university’s second prize for volunteer service in 2022.
         </CvEntry>
       </section>
     </main>

@@ -276,10 +276,14 @@ test("renders the English academic CV with the homepage bibliography", async () 
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(main);
   assert.doesNotMatch(main, /\p{Script=Han}/u);
-  for (const heading of ["Education &amp; Training", "Research Interests", "Publications",
-    "Research Projects", "Honors &amp; Awards", "University Service", "Selected Media Coverage"]) {
-    assert.ok(main.includes(`<h2>${heading}</h2>`), heading);
-  }
+  assert.deepEqual([...main.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]), [
+    "Research Interests", "Education &amp; Training", "Publications", "Research Projects",
+    "Honors &amp; Awards", "Peer Review", "Selected Media Coverage", "University Service",
+  ]);
+  const review = main.match(/<section class="cv-section" id="peer-review">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(review);
+  assert.match(review, /Conference reviewer[\s\S]*\(IROS\)[\s\S]*\(ICRA\)/);
+  assert.match(review, /Journal reviewer[\s\S]*IEEE Robotics and Automation Letters \(RA-L\)/);
   assert.match(main, />Google Scholar<\/a>/);
   assert.match(main, /mailto:zhangpengwei2024@ia\.ac\.cn/);
 

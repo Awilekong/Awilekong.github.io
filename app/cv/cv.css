@@ -1,3 +1,8 @@
+body:has(.cv-page) {
+  --text: light-dark(#111318, #fff);
+  --text-light: var(--text);
+}
+
 .cv-page {
   max-width: 800px;
   padding-bottom: 5rem;
@@ -169,6 +174,8 @@
 
 @media print {
   body:has(.cv-page) {
+    color-scheme: light;
+    --text: #111;
     padding: 0;
     background: white;
   }
@@ -180,8 +187,6 @@
   }
 
   .page-shell.cv-page {
-    --text: #111;
-    --text-light: #333;
     --accent: #193452;
     --divider: #bbb;
     width: 100%;
