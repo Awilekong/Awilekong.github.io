@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource-variable/source-sans-3";
 import Analytics from "./Analytics";
-import PageProgress from "./PageProgress";
 import RevealOnScroll from "./RevealOnScroll";
 import SiteChrome from "./SiteChrome";
 import "./globals.css";
@@ -490,7 +489,6 @@ export default function RootLayout({
       </head>
       <body>
         <SiteChrome />
-        <PageProgress />
         <RevealOnScroll />
         <Analytics />
         {children}

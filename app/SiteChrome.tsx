@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
+import PageProgress from "./PageProgress";
 import { usePathname } from "next/navigation";
 
 type Theme = "light" | "dark";
 type HomeSection = "about" | "news" | "publications";
-type NavSection = HomeSection | "cv";
 
 const HOME_SCROLL_KEY = "pengwei-home-scroll";
 const HOME_RESTORE_KEY = "pengwei-home-restore";
@@ -23,8 +23,7 @@ export default function SiteChrome() {
   const isRestoringRef = useRef(false);
   const normalizedPathname =
     pathname === "/" ? pathname : pathname.replace(/\/+$/, "");
-  const activeNav: NavSection =
-    normalizedPathname === "/cv" ? "cv" : activeSection;
+  const isCv = normalizedPathname === "/cv";
 
   useEffect(() => {
     let savedTheme: string | null = null;
@@ -96,6 +95,7 @@ export default function SiteChrome() {
   }, [pathname]);
 
   useEffect(() => {
+    if (isCv) return;
     let frame = 0;
 
     const updateFromScroll = () => {
@@ -135,12 +135,12 @@ export default function SiteChrome() {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
-  }, [pathname]);
+  }, [pathname, isCv]);
 
   useEffect(() => {
     const pill = pillRef.current;
     const activeLink = pill?.querySelector<HTMLElement>(
-      `[data-nav-section="${activeNav}"]`,
+      `[data-nav-section="${activeSection}"]`,
     );
     if (!pill || !activeLink) return;
 
@@ -169,7 +169,7 @@ export default function SiteChrome() {
       observer.disconnect();
       window.removeEventListener("resize", updateIndicator);
     };
-  }, [activeNav, isScrolled]);
+  }, [activeSection, isScrolled, isCv]);
 
   function applyTheme(nextTheme: Theme) {
     themePreference.current = nextTheme;
@@ -254,64 +254,68 @@ export default function SiteChrome() {
     window.sessionStorage.removeItem(HOME_RESTORE_KEY);
   }
 
+  if (isCv) return null;
+
   return (
-    <header className={`site-nav${isScrolled ? " is-condensed" : ""}`}>
-      <nav className="site-nav-inner" aria-label="Primary navigation">
-        <div className="site-nav-pill" ref={pillRef}>
-          <span
-            className="site-nav-indicator"
-            aria-hidden="true"
-            style={indicator}
-          />
-          <Link
-            className="site-nav-link"
-            data-nav-section="about"
-            href={pathname === "/" ? "#about" : "/"}
-            aria-current={activeNav === "about" ? "location" : undefined}
-            onClick={() => {
-              if (pathname === "/") clearRestoreIntent();
-            }}
-          >
-            about
-          </Link>
-          <Link
-            className="site-nav-link"
-            data-nav-section="news"
-            href="/#news"
-            aria-current={activeNav === "news" ? "location" : undefined}
-            onClick={clearRestoreIntent}
-          >
-            news
-          </Link>
-          <Link
-            className="site-nav-link"
-            data-nav-section="publications"
-            href="/#publications"
-            aria-current={activeNav === "publications" ? "location" : undefined}
-            onClick={clearRestoreIntent}
-          >
-            publications
-          </Link>
-          <Link
-            className="site-nav-link"
-            data-nav-section="cv"
-            href="/cv"
-            aria-current={activeNav === "cv" ? "page" : undefined}
-            onClick={rememberHomePosition}
-          >
-            cv
-          </Link>
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === null ? "Toggle theme" : theme === "light" ? "Use dark theme" : "Use light theme"}
-            title={theme === null ? "Toggle theme" : theme === "light" ? "Use dark theme" : "Use light theme"}
-          >
-            <span aria-hidden="true">{theme === null ? "◐" : theme === "light" ? "☀" : "☾"}</span>
-          </button>
-        </div>
-      </nav>
-    </header>
+    <>
+      <header className={`site-nav${isScrolled ? " is-condensed" : ""}`}>
+        <nav className="site-nav-inner" aria-label="Primary navigation">
+          <div className="site-nav-pill" ref={pillRef}>
+            <span
+              className="site-nav-indicator"
+              aria-hidden="true"
+              style={indicator}
+            />
+            <Link
+              className="site-nav-link"
+              data-nav-section="about"
+              href={pathname === "/" ? "#about" : "/"}
+              aria-current={activeSection === "about" ? "location" : undefined}
+              onClick={() => {
+                if (pathname === "/") clearRestoreIntent();
+              }}
+            >
+              about
+            </Link>
+            <Link
+              className="site-nav-link"
+              data-nav-section="news"
+              href="/#news"
+              aria-current={activeSection === "news" ? "location" : undefined}
+              onClick={clearRestoreIntent}
+            >
+              news
+            </Link>
+            <Link
+              className="site-nav-link"
+              data-nav-section="publications"
+              href="/#publications"
+              aria-current={activeSection === "publications" ? "location" : undefined}
+              onClick={clearRestoreIntent}
+            >
+              publications
+            </Link>
+            <Link
+              className="site-nav-link"
+              data-nav-section="cv"
+              href="/cv"
+              onClick={rememberHomePosition}
+            >
+              cv
+            </Link>
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === null ? "Toggle theme" : theme === "light" ? "Use dark theme" : "Use light theme"}
+              title={theme === null ? "Toggle theme" : theme === "light" ? "Use dark theme" : "Use light theme"}
+            >
+              <span aria-hidden="true">{theme === null ? "◐" : theme === "light" ? "☀" : "☾"}</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+      <PageProgress />
+    </>
   );
 }

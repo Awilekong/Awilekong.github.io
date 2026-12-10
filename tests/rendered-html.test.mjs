@@ -284,12 +284,13 @@ test("renders the English academic CV with the homepage bibliography", async () 
   assert.ok(review);
   assert.match(review, /Conference reviewer[\s\S]*\(IROS\)[\s\S]*\(ICRA\)/);
   assert.match(review, /Journal reviewer[\s\S]*IEEE Robotics and Automation Letters \(RA-L\)/);
-  assert.match(main, />Google Scholar<\/a>/);
-  assert.match(main, /mailto:zhangpengwei2024@ia\.ac\.cn/);
+  assert.doesNotMatch(html, /<(?:a|nav)\b/i);
+  assert.match(main, /zhangpengwei2024@ia\.ac\.cn/);
+  assert.match(main, /Print \/ Save PDF/);
 
   const home = await (await render()).text();
   const homeTitles = [...home.matchAll(/<h4>([^<]+)<\/h4>/g)].map((match) => match[1]);
-  const cvTitles = [...main.matchAll(/class="cv-paper-title" href="[^"]+">([^<]+)<\/a>/g)]
+  const cvTitles = [...main.matchAll(/class="cv-paper-title">([^<]+)<\/strong>/g)]
     .map((match) => match[1]);
   assert.ok(homeTitles.length > 0);
   assert.deepEqual(cvTitles.sort(), homeTitles.sort());

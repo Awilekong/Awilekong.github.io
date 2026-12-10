@@ -1,6 +1,7 @@
 body:has(.cv-page) {
   --text: light-dark(#111318, #fff);
   --text-light: var(--text);
+  padding-top: 0;
 }
 
 .cv-page {
@@ -44,26 +45,9 @@ body:has(.cv-page) {
   font-size: 1.13rem;
 }
 
-.cv-contacts,
-.cv-contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.15rem;
-}
-
-.cv-contacts {
+.cv-email {
+  margin: 0;
   overflow-wrap: anywhere;
-}
-
-.cv-contents {
-  margin-top: 1.5rem;
-  padding: 0.6rem 0;
-  border-block: 1px solid var(--divider);
-  font-size: 0.95rem;
-}
-
-.cv-contents a {
-  color: var(--text-light);
 }
 
 .cv-print {
@@ -89,7 +73,6 @@ body:has(.cv-page) {
 
 .cv-section {
   margin-top: 2rem;
-  scroll-margin-top: 5rem;
 }
 
 .cv-section h2 {
@@ -146,7 +129,6 @@ body:has(.cv-page) {
   grid-template-columns: 3rem minmax(0, 1fr);
   align-items: baseline;
   line-height: 1.5;
-  scroll-margin-top: 5rem;
 }
 
 .cv-papers li + li {
@@ -172,22 +154,33 @@ body:has(.cv-page) {
   }
 }
 
+@page cv {
+  size: A4;
+  margin: 12mm 15mm;
+  /* Keep browser-generated titles, dates, and URLs out of the margins. */
+  @top-left { content: ""; }
+  @top-center { content: ""; }
+  @top-right { content: ""; }
+  @bottom-left { content: ""; }
+  @bottom-center { content: ""; }
+  @bottom-right { content: ""; }
+}
+
 @media print {
   body:has(.cv-page) {
+    page: cv;
     color-scheme: light;
     --text: #111;
     padding: 0;
     background: white;
   }
 
-  body:has(.cv-page) :is(.site-nav, .reading-progress, .back-to-top),
-  .cv-contents,
   .cv-print {
     display: none;
   }
 
   .page-shell.cv-page {
-    --accent: #193452;
+    --accent: var(--text);
     --divider: #bbb;
     width: 100%;
     max-width: none;
