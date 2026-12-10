@@ -27,7 +27,7 @@ npm run dev
 ```
 
 Edit the English academic CV in `app/cv/page.tsx` and the one-page Chinese
-research résumé in `app/cv/zh/page.tsx`. The English bibliography uses
+job and internship résumé in `app/cv/zh/page.tsx`. The English bibliography uses
 `app/publications.tsx`. Both documents share the same email and controls in
 `app/cv/CvDocument.tsx`.
 

@@ -310,7 +310,14 @@ test("serves a separate Chinese résumé with its own download", async () => {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(main);
   assert.match(main, /<h1>张鹏伟<\/h1>/);
-  assert.match(main, /<h2>代表项目与成果<\/h2>/);
+  assert.match(main, />项目经历<\/h2>/);
+  assert.match(main, /全职 \/ 实习/);
+  const projects = [...main.matchAll(/<article class="resume-project">([\s\S]*?)<\/article>/g)];
+  assert.equal(projects.length, 3);
+  for (const [, project] of projects) {
+    assert.match(project, /class="project-tasks"/);
+    assert.match(project, /class="project-result"/);
+  }
   assert.match(main, /arXiv 预印本/);
   assert.doesNotMatch(main, /<(?:nav|a)\b/);
   assert.doesNotMatch(html, /<nav\b/);

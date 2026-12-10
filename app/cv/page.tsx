@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CvDocument, CvEntry } from "./CvDocument";
+import { contactEmail, CvDocument, CvEntry } from "./CvDocument";
 import { publicationGroups, type Publication } from "../publications";
 
 const cvTitle = "Curriculum Vitae | Pengwei Zhang";
@@ -38,11 +38,13 @@ const publicationSections: { title: string; kinds: Publication["kind"][] }[] = [
 
 export default function CVPage() {
   return (
-    <CvDocument
-      version="en"
-      name="Pengwei Zhang"
-      position="Ph.D. Student · Institute of Automation, Chinese Academy of Sciences"
-    >
+    <CvDocument version="en">
+      <header className="cv-header">
+        <p className="cv-label">Curriculum Vitae</p>
+        <h1>Pengwei Zhang</h1>
+        <p className="cv-position">Ph.D. Student · Institute of Automation, Chinese Academy of Sciences</p>
+        <p className="cv-email">{contactEmail}</p>
+      </header>
       <section className="cv-section" id="research">
         <h2>Research Interests</h2>
         <p>
