@@ -1387,59 +1387,6 @@ img {
   transform: translate(-50%, 0);
 }
 
-.cv-page {
-  max-width: 800px;
-  min-height: calc(100vh - 190px);
-}
-
-.cv-page h1 {
-  margin: 0;
-  font-family:
-    "IBM Plex Sans Variable", "IBM Plex Sans", "Segoe UI",
-    "Microsoft YaHei UI", sans-serif;
-  font-size: clamp(2.2rem, 6vw, 3.5rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-}
-
-.cv-intro {
-  margin: 0.35rem 0 2.5rem;
-  color: var(--text-light);
-}
-
-.cv-section {
-  margin-top: 2.2rem;
-}
-
-.cv-section h2 {
-  margin: 0 0 0.8rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--divider);
-  font-family:
-    "IBM Plex Sans Variable", "IBM Plex Sans", "Segoe UI",
-    "Microsoft YaHei UI", sans-serif;
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-.cv-entry {
-  display: grid;
-  padding: 0.55rem 0;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-}
-
-.cv-entry p {
-  margin: 0.15rem 0 0;
-  color: var(--text-light);
-  font-size: 0.88rem;
-}
-
-.cv-entry time {
-  color: var(--text-light);
-  font-size: 0.82rem;
-}
-
 @media (max-width: 575px) {
   body {
     padding-top: 52px;
@@ -1602,11 +1549,6 @@ img {
 
   .share-menu {
     right: -0.25rem;
-  }
-
-  .cv-entry {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
   }
 
 }

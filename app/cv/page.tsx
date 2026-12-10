@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { publicationGroups, type Publication } from "../publications";
+import PrintCvButton from "./PrintCvButton";
+import "./cv.css";
 
 const cvTitle = "Curriculum Vitae | Pengwei Zhang";
 const cvDescription =
-  "Curriculum vitae of Pengwei Zhang, a Ph.D. student at CASIA researching robot learning and tactile intelligence.";
+  "Education, publications, research projects, and honors of Pengwei Zhang, a Ph.D. student at the Institute of Automation, Chinese Academy of Sciences.";
 
 export const metadata: Metadata = {
   title: cvTitle,
@@ -25,114 +29,152 @@ export const metadata: Metadata = {
   },
 };
 
+const papers = publicationGroups.flatMap((group) => group.papers)
+  .sort((a, b) => b.year - a.year);
+const publicationSections: { title: string; kinds: Publication["kind"][] }[] = [
+  { title: "Journal Articles", kinds: ["journal"] },
+  { title: "Conference Papers", kinds: ["conference"] },
+  { title: "Preprints & Technical Reports", kinds: ["preprint", "report"] },
+];
+
+function CvEntry({
+  title, date, children,
+}: {
+  title: ReactNode;
+  date?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="cv-entry">
+      <div>
+        <strong>{title}</strong>
+        {children && <p>{children}</p>}
+      </div>
+      {date && <span className="cv-date">{date}</span>}
+    </div>
+  );
+}
+
 export default function CVPage() {
   return (
     <main className="page-shell cv-page">
-      <h1 data-reveal="up">Curriculum Vitae</h1>
-      <p className="cv-intro" data-reveal="up" data-reveal-delay="1">
-        Pengwei Zhang · Ph.D. Student in Robot Learning
-      </p>
+      <header className="cv-header">
+        <div className="cv-heading-row">
+          <p className="cv-label">Curriculum Vitae</p>
+          <PrintCvButton />
+        </div>
+        <h1>Pengwei Zhang</h1>
+        <p className="cv-position">Ph.D. Student · Institute of Automation, Chinese Academy of Sciences</p>
+        <div className="cv-contacts">
+          <a href="mailto:zhangpengwei2024@ia.ac.cn">zhangpengwei2024@ia.ac.cn</a>
+          <a href="https://scholar.google.com/citations?user=Fb-JqDYAAAAJ&hl=en">Google Scholar</a>
+          <a href="https://github.com/Awilekong">GitHub</a>
+          <a href="https://www.xiaohongshu.com/user/profile/61112b75000000000101ca18">Xiaohongshu</a>
+        </div>
+      </header>
 
-      <section className="cv-section" data-reveal="up">
-        <h2>Education &amp; Training</h2>
-        <div className="cv-entry">
-          <div>
-            <strong>
-              Institute of Automation, Chinese Academy of Sciences
-            </strong>
-            <p>Ph.D. Student · Supervised by Prof. Long Cheng</p>
-          </div>
-          <time>Current</time>
-        </div>
-        <div className="cv-entry">
-          <div>
-            <strong>Zhongguancun Academy</strong>
-            <p>Joint-training Student · Working with Prof. Ce Hao</p>
-          </div>
-          <time>Current</time>
-        </div>
-        <div className="cv-entry">
-          <div>
-            <strong>Beijing Jiaotong University</strong>
-            <p>Bachelor&apos;s Degree in Automation</p>
-          </div>
-        </div>
-      </section>
+      <nav className="cv-contents" aria-label="CV sections">
+        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#honors">Honors</a>
+        <a href="#service">Service</a>
+        <a href="#media">Media</a>
+      </nav>
 
-      <section className="cv-section" data-reveal="up">
+      <section className="cv-section" id="research">
         <h2>Research Interests</h2>
         <p>
-          Robot Learning · Contact-Rich Manipulation · Force-Aware Imitation
-          Learning · Vision-Tactile Multimodal Learning · Precision Assembly ·
-          Embodied Intelligence
+          I study how robots use vision, touch, and force feedback to align and
+          assemble parts when contact is hard to see. My work focuses on
+          imitation learning for precision insertion and on tactile representations
+          for vision-language-action models.
         </p>
       </section>
 
-      <section className="cv-section" data-reveal="up">
-        <h2>Selected Recognition</h2>
-        <div className="cv-entry">
-          <div>
-            <strong>
-              Third Prize Winner, ManiSkill-ViTac 2026 Challenge at CVPR 2026
-            </strong>
-          </div>
-          <time dateTime="2026">2026</time>
-        </div>
-        <div className="cv-entry">
-          <div>
-            <strong>
-              Zhixing Scholarship · Xiaomi Special Scholarship · Beijing
-              Jiaotong University “Star of Self-Strengthening”
-            </strong>
-            <p>
-              Undergraduate honors ·{" "}
-              <a
-                href="https://mp.weixin.qq.com/s/JSoGWFeezXtnz1TpyoM3tw"
-                target="_blank"
-                rel="noreferrer"
-              >
-                BJTU profile
-              </a>
-            </p>
-          </div>
-          <time dateTime="2024">2024</time>
-        </div>
-        <div className="cv-entry">
-          <div>
-            <strong>北京日报人物报道｜在学习与成长中寻找自己的方向</strong>
-            <p>
-              <a
-                href="https://peking.bjd.com.cn/content/s669a55f0e4b064178156eac7.html"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Beijing Daily profile
-              </a>
-            </p>
-          </div>
-          <time dateTime="2024">2024</time>
-        </div>
+      <section className="cv-section" id="education">
+        <h2>Education &amp; Training</h2>
+        <CvEntry title="Institute of Automation, Chinese Academy of Sciences" date="Present">
+          Ph.D. student, supervised by <a href="https://people.ucas.ac.cn/~chenglong">Prof. Long Cheng</a>.
+        </CvEntry>
+        <CvEntry title="Zhongguancun Academy" date="Present">
+          Joint doctoral training with <a href="https://cehao1.github.io/">Prof. Ce Hao</a>.
+        </CvEntry>
+        <CvEntry title="Beijing Jiaotong University">
+          Bachelor’s degree in Automation. Ranked first in the major over the first three years.
+        </CvEntry>
       </section>
 
-      <section className="cv-section" data-reveal="up">
-        <h2>Profiles</h2>
-        <p>
-          <a
-            href="https://github.com/Awilekong"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
-          {" · "}
-          <a
-            href="https://www.xiaohongshu.com/user/profile/61112b75000000000101ca18"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Xiaohongshu
-          </a>
-        </p>
+      <section className="cv-section" id="publications">
+        <h2>Publications</h2>
+        {publicationSections.map(({ title, kinds }) => (
+          <div className="cv-paper-group" key={title}>
+            <h3>{title}</h3>
+            <ul className="cv-papers">
+              {papers.filter((paper) => kinds.includes(paper.kind)).map((paper) => {
+                const record = paper.links.find((link) => link.label === "DOI") ?? paper.links[0];
+                return (
+                  <li key={paper.id} id={paper.id}>
+                    <time className="cv-date" dateTime={String(paper.year)}>{paper.year}</time>
+                    <div>
+                      <a className="cv-paper-title" href={record.href}>{paper.title}</a>
+                      <p className="cv-authors">{paper.authors}</p>
+                      <p className="cv-venue"><cite>{paper.venue}</cite></p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section className="cv-section" id="projects">
+        <h2>Research Projects</h2>
+        <CvEntry title={<a href="https://awilekong.github.io/FINEST-Paper/">FINEST</a>} date="2026">
+          A benchmark for submillimeter insertion. Across ten tasks, it tests
+          how robots recover from misalignment using exploratory demonstrations
+          and force feedback. <a href="https://github.com/Awilekong/FINEST">Benchmark code</a>
+        </CvEntry>
+        <CvEntry title={<a href="https://awilekong.github.io/ResTacVLA/">ResTacVLA</a>} date="2026">
+          A manipulation policy that compares the tactile signal a robot expects
+          from vision with what it actually feels. The difference helps the robot
+          detect contact that vision alone misses.
+        </CvEntry>
+      </section>
+
+      <section className="cv-section" id="honors">
+        <h2>Honors &amp; Awards</h2>
+        <CvEntry title="Third Prize, ManiSkill-ViTac Challenge" date="2026">
+          IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
+        </CvEntry>
+        <CvEntry title="Zhixing Scholarship and Xiaomi Special Scholarship" date="2024">
+          Undergraduate scholarships, Beijing Jiaotong University.
+        </CvEntry>
+        <CvEntry title="Star of Self-Strengthening" date="2024">
+          Beijing Jiaotong University. <a href="https://mp.weixin.qq.com/s/JSoGWFeezXtnz1TpyoM3tw">University profile</a>
+        </CvEntry>
+      </section>
+
+      <section className="cv-section" id="service">
+        <h2>University Service</h2>
+        <CvEntry title="Student volunteer team lead, Beijing Jiaotong University">
+          Coordinated volunteers for Winter Olympics activities and alumni events.
+          The team received the university’s second prize for volunteer service in 2022.
+        </CvEntry>
+      </section>
+
+      <section className="cv-section" id="media">
+        <h2>Selected Media Coverage</h2>
+        <CvEntry title={<a href="https://spectrum.ieee.org/tactile-data-robots">Robots Are Learning to Feel</a>} date="Sep 2026">
+          IEEE Spectrum · Coverage of ResTacVLA and its use of unexpected tactile signals.
+        </CvEntry>
+        <CvEntry title={<a href="https://mp.weixin.qq.com/s/Q_Q9xwdPnEaffNV-SNBlyQ">Research spotlight on ResTacVLA</a>} date="Jul 2026">
+          Zhongguancun Academy · Research feature on combining vision and touch for manipulation.
+        </CvEntry>
+        <CvEntry title={<a href="https://peking.bjd.com.cn/content/s669a55f0e4b064178156eac7.html">Undergraduate research and service at Beijing Jiaotong University</a>} date="Jul 2024">
+          Beijing Daily · Student profile by Beijing Jiaotong University.
+        </CvEntry>
       </section>
     </main>
   );

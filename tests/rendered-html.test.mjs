@@ -263,7 +263,7 @@ test("renders the v1 layout with the selected enhancements", async () => {
   assert.match(styles, /order:\s*100/);
 });
 
-test("keeps the compact v1 web CV", async () => {
+test("renders the English academic CV with the homepage bibliography", async () => {
   const response = await render("/cv");
   assert.equal(response.status, 200);
 
@@ -273,14 +273,23 @@ test("keeps the compact v1 web CV", async () => {
   assert.match(html, /property="og:title" content="Curriculum Vitae \| Pengwei Zhang"/i);
   assert.match(html, /name="twitter:title" content="Curriculum Vitae \| Pengwei Zhang"/i);
   assert.doesNotMatch(html, /og-v2\.jpg/i);
-  assert.match(html, /Education &amp; Training/);
-  assert.match(html, /Research Interests/);
-  assert.match(html, /Vision-Tactile Multimodal Learning/);
-  assert.doesNotMatch(html, /Vision-Force Multimodal Learning/);
-  assert.match(html, /Selected Recognition/);
-  assert.match(html, />Profiles</);
-  assert.doesNotMatch(html, /Scholar Search/);
-  assert.doesNotMatch(html, /Selected Publications/);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main);
+  assert.doesNotMatch(main, /\p{Script=Han}/u);
+  for (const heading of ["Education &amp; Training", "Research Interests", "Publications",
+    "Research Projects", "Honors &amp; Awards", "University Service", "Selected Media Coverage"]) {
+    assert.ok(main.includes(`<h2>${heading}</h2>`), heading);
+  }
+  assert.match(main, />Google Scholar<\/a>/);
+  assert.match(main, /mailto:zhangpengwei2024@ia\.ac\.cn/);
+
+  const home = await (await render()).text();
+  const homeTitles = [...home.matchAll(/<h4>([^<]+)<\/h4>/g)].map((match) => match[1]);
+  const cvTitles = [...main.matchAll(/class="cv-paper-title" href="[^"]+">([^<]+)<\/a>/g)]
+    .map((match) => match[1]);
+  assert.ok(homeTitles.length > 0);
+  assert.deepEqual(cvTitles.sort(), homeTitles.sort());
+  assert.match(main, /<h3>Preprints &amp; Technical Reports<\/h3>/);
   assert.match(
     html,
     /<link rel="canonical" href="https:\/\/awilekong\.github\.io\/cv\/"\/>/i,
