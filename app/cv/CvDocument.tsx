@@ -21,7 +21,7 @@ const documents = {
     alternate: "/cv/",
     alternateLabel: "English CV",
     alternateLang: "en",
-    pdf: "/downloads/Zhang-Pengwei-Resume-ZH.pdf",
+    pdf: undefined,
     downloadName: "张鹏伟-中文简历.pdf",
     downloadLabel: "下载 PDF",
     printLabel: "打印",
@@ -29,12 +29,15 @@ const documents = {
 };
 
 export function CvDocument({
-  version, children,
+  version, children, downloadUrl, onLock,
 }: {
   version: keyof typeof documents;
   children: ReactNode;
+  downloadUrl?: string;
+  onLock?: () => void;
 }) {
   const doc = documents[version];
+  const pdf = doc.pdf ?? downloadUrl;
   return (
     <div
       className={version === "zh" ? "page-shell cv-page resume-page" : "page-shell cv-page academic-cv-page"}
@@ -45,11 +48,16 @@ export function CvDocument({
           <FiGlobe aria-hidden="true" />
           {doc.alternateLabel}
         </a>
-        <PrintCvButton label={doc.printLabel} />
-        <a className="cv-control cv-download" href={doc.pdf} download={doc.downloadName}>
-          <FiDownload aria-hidden="true" />
-          {doc.downloadLabel}
-        </a>
+        {pdf && (
+          <>
+            {onLock && <button type="button" className="cv-control" onClick={onLock}>锁定</button>}
+            <PrintCvButton label={doc.printLabel} />
+            <a className="cv-control cv-download" href={pdf} download={doc.downloadName}>
+              <FiDownload aria-hidden="true" />
+              {doc.downloadLabel}
+            </a>
+          </>
+        )}
       </div>
       <main>{children}</main>
     </div>

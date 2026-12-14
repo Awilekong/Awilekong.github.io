@@ -1,7 +1,52 @@
+html:has(.resume-page) {
+  color-scheme: light;
+  background: #fff;
+}
+
 .page-shell.resume-page {
   width: min(100% - 3rem, 55rem);
   font: 400 1.0625rem/1.65 var(--ui);
 }
+
+.resume-gate {
+  width: min(100%, 22rem);
+  margin: clamp(2rem, 13vh, 9rem) auto;
+}
+
+.resume-gate > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.resume-page .resume-gate h1 {
+  font-size: 1.5rem;
+  margin: 0.55em 0 1.15em;
+}
+
+.gate-controls {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.55rem 0;
+}
+
+.gate-controls input {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid;
+  border-radius: 0.25rem;
+  padding: 0.45em 0.65em;
+  font: inherit;
+  letter-spacing: 0.18em;
+  color: #000;
+  background: #fff;
+}
+
+.gate-controls :focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.resume-gate p { font-size: 0.95rem; }
 
 .resume-heading {
   display: grid;
@@ -102,6 +147,12 @@
   font-weight: 620;
 }
 
+.resume-papers cite strong {
+  font-style: normal;
+  font-weight: 700;
+  white-space: normal;
+}
+
 .resume-page dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -160,9 +211,8 @@
     gap: 0.48em 0.7em;
   }
 
-  .education-facts span span {
-    display: inline-block;
-  }
+  .education-facts span { text-wrap: pretty; }
+  .resume-page .cv-actions { flex-wrap: wrap; }
 }
 
 @media screen and (max-width: 360px) {
@@ -170,6 +220,7 @@
 }
 
 @media print {
+  .resume-gate { display: none; }
   .page-shell.resume-page {
     page: resume;
     width: 100%;
@@ -183,10 +234,10 @@
     grid-template-columns: 58pt 1fr 58pt;
   }
 
-  .resume-page section { margin-top: 12pt; }
+  .resume-page section { margin-top: 14pt; }
   .resume-page section:first-of-type { margin-top: 3pt; }
   .resume-page h2 { margin-bottom: 5pt; }
-  .resume-papers { line-height: 1.35; }
-  .resume-page li + li { margin-top: 5pt; }
+  .resume-papers { line-height: 1.4; }
+  .resume-page li + li { margin-top: 6pt; }
   .resume-page dl { gap: 3pt 10pt; }
 }

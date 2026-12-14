@@ -303,39 +303,34 @@ test("renders the English academic CV with the homepage bibliography", async () 
   );
 });
 
-test("serves a separate Chinese résumé with its own download", async () => {
+test("the Chinese résumé starts locked with no personal content or static download", async () => {
   const response = await render("/cv/zh");
   assert.equal(response.status, 200);
   const html = await response.text();
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(main);
-  assert.match(main, /<h1>张鹏伟<\/h1>/);
-  assert.doesNotMatch(main, /项目经历|resume-project|project-tasks|project-result/);
-  assert.match(main, /src="\/resume-portrait\.jpg"/);
-  assert.match(main, /class="resume-contact"><span>1\d{10}<\/span><span>[^<]+@163\.com<\/span>/);
-  assert.match(main, /全职 \/ 实习/);
-  assert.deepEqual([...main.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]), [
-    "教育经历", "发表论文", "预印本与技术报告", "荣誉奖项", "专业技能与学术服务",
-  ]);
-  assert.match(main, /GPA 3\.92\/4\.00.*前三年专业排名 1\/258.*英语六级 578 分/);
-  assert.match(main, /国家奖学金（两次）/);
-  assert.match(main, /IROS、ICRA 会议审稿人.*RA-L/);
-  const lists = [...main.matchAll(/<ul class="resume-papers"[^>]*>([\s\S]*?)<\/ul>/g)];
-  assert.equal(lists.length, 2);
-  assert.match(lists[0][1], /ResTacVLA.*IROS 2026/);
-  assert.match(lists[0][1], /SCIENCE CHINA Technological Sciences/);
-  assert.doesNotMatch(lists[0][1], /arXiv|under review|submitted/i);
-  assert.match(lists[1][1], /FINEST.*arXiv preprint/);
-  assert.match(lists[1][1], /DM0.*Technical report/);
-  const home = await (await render()).text();
-  const titles = [...home.matchAll(/<h4>([^<]+)<\/h4>/g)].map((match) => match[1]);
-  const resumeTitles = lists.flatMap(([, list]) =>
-    [...list.matchAll(/<span>([^<]+)<\/span>/g)].map((match) => match[1]));
-  assert.deepEqual(resumeTitles.sort(), titles.sort());
-  assert.doesNotMatch(main, /<(?:nav|a)\b/);
-  assert.doesNotMatch(html, /<nav\b/);
+  assert.match(main, /type="password"/);
+  assert.match(main, /查看简历/);
+  assert.match(html, /noindex/);
   assert.match(html, /href="\/cv\/"/);
-  assert.match(html, /href="\/downloads\/Zhang-Pengwei-Resume-ZH\.pdf" download/);
+  assert.doesNotMatch(html, /<nav\b|resume-portrait|Zhang-Pengwei-Resume-ZH|下载 PDF|resume-contact|CET-6|教育经历|实习经历|荣誉奖项/);
+  assert.doesNotMatch(main, /<a\b|<img\b/);
+  const bundle = await readFile(new URL("../public/downloads/resume.bin", import.meta.url));
+  assert.ok(bundle.length > 44);
+  assert.ok(!bundle.includes("%PDF-") && !bundle.includes("data:image/"));
+  for (const path of ["resume-portrait.jpg", "downloads/Zhang-Pengwei-Resume-ZH.pdf"]) {
+    await assert.rejects(readFile(new URL("../public/" + path, import.meta.url)), { code: "ENOENT" });
+  }
+});
+
+test("protected résumé decrypts only with the original password and intact data", async () => {
+  const { seal, unseal } = await import("../app/cv/zh/lock.ts");
+  const password = "sample-only";
+  const bytes = await seal(password, "中文简历");
+  assert.equal(await unseal(password, bytes), "中文简历");
+  await assert.rejects(unseal("different", bytes));
+  bytes[bytes.length - 1] ^= 1;
+  await assert.rejects(unseal(password, bytes));
 });
 
 test("publishes crawler discovery files", async () => {
@@ -351,5 +346,6 @@ test("publishes crawler discovery files", async () => {
   );
   assert.match(sitemap, /<loc>https:\/\/awilekong\.github\.io\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/awilekong\.github\.io\/cv\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /\/cv\/zh\//);
   assert.match(sitemap, /<lastmod>2026-11-12<\/lastmod>/);
 });
