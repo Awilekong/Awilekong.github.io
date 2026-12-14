@@ -6,25 +6,12 @@
   line-height: 1.7;
 }
 
-.resume-header h1 {
-  font-size: 2.5em;
-  line-height: 1.25;
-  margin-bottom: 0.18em;
-}
-
 .resume-contact {
   text-align: right;
 }
 
 .resume-email {
   font-family: var(--ui);
-}
-
-.resume-page h2 {
-  margin-bottom: 0.7em;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid;
-  font-size: 1.22em;
 }
 
 .resume-experience,
@@ -50,10 +37,6 @@
   margin-bottom: 0.42em;
 }
 
-.project-heading h3 {
-  font-size: 1.1em;
-}
-
 .project-tasks {
   padding-left: 1.2em;
   text-wrap: pretty;
@@ -71,12 +54,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2.5em;
-}
-
-.resume-details h3,
-.resume-page dt {
-  font-size: 1em;
-  font-weight: 650;
 }
 
 .resume-details p + h3 {
@@ -124,7 +101,8 @@
   }
 
   .resume-header { padding-bottom: 10pt; }
-  .resume-header h1 { font-size: 24pt; }
+  .resume-page :is(h3, dt) { font-weight: 500; }
+  .resume-project + .resume-project { margin-top: 17pt; }
   .project-credit { font-size: 10pt; }
   .project-tasks li + li { margin-top: 4pt; }
   .resume-details { gap: 20pt; }
