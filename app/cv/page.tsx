@@ -52,11 +52,10 @@ export default function CVPage() {
 
       <section className="cv-section" id="research">
         <h2>Research Interests</h2>
-        <p>
-          I study how robots use vision, touch, and force to assemble parts when contact is hidden
-          from view. My work focuses on tactile sensing in vision-language-action models and
-          imitation learning for precision insertion.
-        </p>
+        <ul className="cv-interests">
+          <li>Tactile sensing in vision-language-action models</li>
+          <li>Imitation learning with force feedback for precision assembly</li>
+        </ul>
       </section>
 
       <section className="cv-section" id="education">
@@ -68,7 +67,7 @@ export default function CVPage() {
           Joint doctoral training with Prof. Ce Hao.
         </CvEntry>
         <CvEntry title="Beijing Jiaotong University">
-          Bachelor’s degree in Automation. Ranked first in the major over the first three years, averaging 92.6/100.
+          Bachelor’s in Automation. Ranked first in the major over the first three years (average 92.6/100).
         </CvEntry>
       </section>
 

@@ -3,14 +3,16 @@ body:has(.cv-page) {
   padding: 0;
   background: #fff;
   color: #000;
+  -webkit-font-smoothing: auto;
 }
 
 .page-shell.cv-page {
   --ui: "IBM Plex Sans Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
   width: min(100% - 3rem, 52rem);
   padding: 1.4rem 0 4rem;
-  font-size: 1.075rem;
-  line-height: 1.48;
+  font-size: 1.125rem;
+  font-weight: 550;
+  line-height: 1.55;
 }
 
 .cv-actions {
@@ -96,6 +98,10 @@ body:has(.cv-page) {
   margin-top: 1.5em;
 }
 
+.cv-interests {
+  padding-left: 1.2em;
+}
+
 .cv-entry,
 .cv-papers li {
   display: grid;
@@ -116,13 +122,12 @@ body:has(.cv-page) {
 .cv-paper-title {
   display: block;
   font-size: 1.04em;
-  font-weight: 655;
+  font-weight: 700;
   line-height: 1.3;
   text-wrap: pretty;
 }
 
 .cv-date {
-  font-size: 0.96em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -144,7 +149,7 @@ body:has(.cv-page) {
 
 .cv-papers li {
   grid-template-columns: 2.65em minmax(0, 1fr);
-  line-height: 1.38;
+  line-height: 1.48;
 }
 
 .cv-papers li + li {
@@ -153,7 +158,6 @@ body:has(.cv-page) {
 
 .cv-papers .cv-authors {
   margin: 0.15em 0 0.08em;
-  font-size: 0.96em;
 }
 
 .cv-authors strong {
@@ -163,14 +167,13 @@ body:has(.cv-page) {
 
 .cv-papers cite {
   display: block;
-  font-size: 0.96em;
   text-wrap: pretty;
 }
 
 @media screen and (max-width: 760px) {
   .page-shell.cv-page {
     width: 100%;
-    font-size: 1rem;
+    font-size: 1.0625rem;
     padding: 0;
   }
 
@@ -250,7 +253,7 @@ body:has(.cv-page) {
   @bottom-left { content: ""; }
   @bottom-right {
     content: counter(page) "   /   " counter(pages);
-    font: 9pt "IBM Plex Sans Variable", sans-serif;
+    font: 500 9pt "IBM Plex Sans Variable", sans-serif;
     color: #000;
   }
 }
@@ -267,6 +270,7 @@ body:has(.cv-page) {
   .page-shell.cv-page {
     width: 100%;
     padding: 0;
+    font-weight: 500;
   }
 
   .page-shell.academic-cv-page {
