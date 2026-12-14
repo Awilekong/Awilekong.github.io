@@ -65,8 +65,7 @@ body:has(.cv-page) {
   margin: 0;
 }
 
-.cv-header,
-.resume-header {
+.cv-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;

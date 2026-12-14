@@ -27,9 +27,11 @@ npm run dev
 ```
 
 Edit the English academic CV in `app/cv/page.tsx` and the one-page Chinese
-job and internship résumé in `app/cv/zh/page.tsx`. The English bibliography uses
-`app/publications.tsx`. Both documents share the same email and controls in
-`app/cv/CvDocument.tsx`.
+job and internship résumé in `app/cv/zh/page.tsx`. Both bibliographies use
+`app/publications.tsx`. The Chinese résumé separates published papers from
+preprints and reports. Add abbreviated author lists to `shortAuthors` in the
+Chinese page as needed, then check the one-page PDF. The Chinese résumé has
+its own contact line. Both pages use the controls in `app/cv/CvDocument.tsx`.
 
 Run `npm run build:pages` to export the site to `out/` and regenerate both PDF
 downloads from the rendered pages. The export uses Python 3, Chrome or Chromium
