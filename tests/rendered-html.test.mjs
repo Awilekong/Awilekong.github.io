@@ -276,8 +276,9 @@ test("renders the English academic CV with the homepage bibliography", async () 
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(main);
   assert.doesNotMatch(main, /\p{Script=Han}/u);
+  assert.match(main, /<h1>Curriculum Vitae—Pengwei Zhang<\/h1>/);
   assert.deepEqual([...main.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]), [
-    "Research Interests", "Education &amp; Training", "Publications", "Research Projects",
+    "Basic Information", "Research Interests", "Education &amp; Training", "Publications", "Research Projects",
     "Honors &amp; Awards", "Selected Media Coverage", "Peer Review", "University Service",
   ]);
   const review = main.match(/<section class="cv-section" id="peer-review">([\s\S]*?)<\/section>/)?.[1];
@@ -292,10 +293,13 @@ test("renders the English academic CV with the homepage bibliography", async () 
 
   const home = await (await render()).text();
   const homeTitles = [...home.matchAll(/<h4>([^<]+)<\/h4>/g)].map((match) => match[1]);
-  const cvTitles = [...main.matchAll(/class="cv-paper-title">([^<]+)<\/strong>/g)]
+  const cvTitles = [...main.matchAll(/class="cv-paper-title">([^<]+)<\/span>/g)]
     .map((match) => match[1]);
   assert.ok(homeTitles.length > 0);
   assert.deepEqual(cvTitles.sort(), homeTitles.sort());
+  assert.equal((main.match(/<ol class="cv-papers">/g) ?? []).length, 3);
+  assert.match(main, /<cite>IEEE Transactions on Intelligent Transportation Systems<\/cite>, <span class="cv-details">26\(11\): 21320–21334, 2025<\/span>/);
+  assert.match(main, /<cite>5th International Conference on Intelligent Control, Measurement and Signal Processing \(ICMSP\)<\/cite>, <span class="cv-details">pp\. 1242–1246, 2023<\/span>/);
   assert.match(main, /<h3>Preprints &amp; Technical Reports<\/h3>/);
   assert.match(
     html,

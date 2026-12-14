@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/source-serif-4";
-import "@fontsource-variable/source-serif-4/wght-italic.css";
 import { contactEmail, CvDocument, CvEntry } from "./CvDocument";
 import { publicationGroups, type Publication } from "../publications";
 
@@ -38,17 +36,30 @@ const publicationSections: { title: string; kinds: Publication["kind"][] }[] = [
   { title: "Preprints & Technical Reports", kinds: ["preprint", "report"] },
 ];
 
+function Reference({ paper }: { paper: Publication }) {
+  const published = paper.kind === "journal" || paper.kind === "conference";
+  // Keep commas inside conference names, but leave pages, volume and year in roman type.
+  const [venue, details] = paper.venue.split(/, (pp\. .*|\d+\(.*|\d{4})$/);
+  const separator = details === String(paper.year) ? ",\u00a0" : ", ";
+  return (
+    <li id={paper.id}>
+      {paper.authors}, “<span className="cv-paper-title">{paper.title}</span>,”{" "}
+      {published ? <cite>{venue}</cite> : venue}
+      {details && <>{separator}<span className="cv-details">{details}</span></>}.
+    </li>
+  );
+}
+
 export default function CVPage() {
   return (
     <CvDocument version="en">
       <header className="cv-header">
-        <div>
-          <h1>Pengwei Zhang</h1>
-          <p>Ph.D. Student · Institute of Automation, Chinese Academy of Sciences</p>
-        </div>
+        <h1>Curriculum Vitae—Pengwei Zhang</h1>
+        <h2>Basic Information</h2>
         <div className="cv-contact">
-          <p className="cv-doc-type">Curriculum Vitae</p>
-          <p>{contactEmail}</p>
+          <p><strong>Position</strong>: Ph.D. Student</p>
+          <p><strong>Affiliation</strong>: Institute of Automation, Chinese Academy of Sciences</p>
+          <p><strong>Email</strong>: {contactEmail}</p>
         </div>
       </header>
 
@@ -62,14 +73,17 @@ export default function CVPage() {
 
       <section className="cv-section" id="education">
         <h2>Education &amp; Training</h2>
-        <CvEntry title="Institute of Automation, Chinese Academy of Sciences">
-          Ph.D. student, supervised by Prof. Long Cheng.
+        <CvEntry title="Doctoral Studies">
+          Institute of Automation, Chinese Academy of Sciences<br />
+          Advisor: Prof. Long Cheng
         </CvEntry>
-        <CvEntry title="Zhongguancun Academy">
-          Joint doctoral training with Prof. Ce Hao.
+        <CvEntry title="Joint Doctoral Training">
+          Zhongguancun Academy<br />
+          Collaborator: Prof. Ce Hao
         </CvEntry>
-        <CvEntry title="Beijing Jiaotong University">
-          Bachelor’s in Automation. Ranked first in the major over the first three years (average 92.6/100).
+        <CvEntry title="Bachelor’s Degree in Automation">
+          Beijing Jiaotong University<br />
+          Ranked first in the major over the first three years (average 92.6/100).
         </CvEntry>
       </section>
 
@@ -78,18 +92,11 @@ export default function CVPage() {
         {publicationSections.map(({ title, kinds }) => (
           <div className="cv-paper-group" key={title}>
             <h3>{title}</h3>
-            <ul className="cv-papers">
+            <ol className="cv-papers">
               {papers.filter((paper) => kinds.includes(paper.kind)).map((paper) => (
-                <li key={paper.id} id={paper.id}>
-                  <time className="cv-date" dateTime={String(paper.year)}>{paper.year}</time>
-                  <div>
-                    <strong className="cv-paper-title">{paper.title}</strong>
-                    <p className="cv-authors">{paper.authors}</p>
-                    <cite>{paper.venue.replace(/, \d{4}$/, "")}</cite>
-                  </div>
-                </li>
+                <Reference key={paper.id} paper={paper} />
               ))}
-            </ul>
+            </ol>
           </div>
         ))}
       </section>

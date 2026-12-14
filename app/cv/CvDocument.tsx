@@ -73,11 +73,8 @@ export function CvEntry({
 }) {
   return (
     <div className="cv-entry">
-      <div className="cv-entry-body">
-        <strong className="cv-entry-title">{title}</strong>
-        {children && <p>{children}</p>}
-      </div>
-      {date && <span className="cv-date">{date}</span>}
+      <strong>{title}{date && <span className="cv-date">, {date}</span>}</strong>
+      {children && <p>{children}</p>}
     </div>
   );
 }

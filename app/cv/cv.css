@@ -14,16 +14,6 @@ body:has(.cv-page) {
   line-height: 1.55;
 }
 
-.academic-cv-page {
-  font-family: "Source Serif 4 Variable", "Times New Roman", Times, serif;
-  font-weight: 440;
-}
-
-.cv-header p {
-  font-size: 0.92em;
-  text-wrap: balance;
-}
-
 .cv-actions {
   display: flex;
   align-items: center;
@@ -61,27 +51,18 @@ body:has(.cv-page) {
   text-underline-offset: 0.2em;
 }
 
-.cv-page :is(h1, h2, h3, p, ul, dl, dd) {
+.cv-page :is(h1, h2, h3, p, ul, ol, dl, dd) {
   margin: 0;
 }
 
-.cv-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1.5px solid;
-}
-
-.cv-page h1 {
+.resume-page h1 {
   font-size: clamp(1.75rem, 4vw, 1.875rem);
   font-weight: 500;
   line-height: 1.2;
   margin-bottom: 0.18em;
 }
 
-.cv-page h2 {
+.resume-page h2 {
   font-size: 1.11em;
   font-weight: 500;
   line-height: 1.3;
@@ -90,99 +71,95 @@ body:has(.cv-page) {
   margin-bottom: 0.55em;
 }
 
-.cv-page h3,
-.cv-page dt,
-.cv-entry-title,
-.cv-paper-title {
+.resume-page :is(h3, dt) {
   font-size: 1em;
   font-weight: 540;
   line-height: 1.35;
 }
 
-.cv-contact {
-  flex-shrink: 0;
-  text-align: right;
+/* Times proportions: 46.8 em measure, with a 3.6 em inset for entries. */
+.page-shell.academic-cv-page {
+  --entry-indent: 3.6em;
+  width: min(100% - 4rem, 46.8em);
+  font: 400 1.125rem/1.35 "Times New Roman", Times, "Liberation Serif", serif;
 }
 
-.cv-contact .cv-doc-type {
-  margin-bottom: 0.3em;
+.academic-cv-page h1 {
+  font-size: 1.2em;
+  line-height: 1.2;
+  padding-bottom: 0.12em;
+  border-bottom: 1px solid;
+  margin-bottom: 1em;
+}
+
+.academic-cv-page :is(h2, h3) {
+  font-size: 1em;
+  break-after: avoid;
+}
+
+.cv-page :is(.cv-contact, .cv-entry, .cv-interests, .cv-paper-group) {
+  margin-left: var(--entry-indent);
 }
 
 .cv-section {
-  margin-top: 1.5em;
-}
-
-.cv-interests {
-  padding-left: 1.2em;
+  margin-top: 1.4em;
 }
 
 .cv-entry,
-.cv-papers li {
-  display: grid;
-  align-items: baseline;
-  gap: 1em;
+.cv-interests li {
+  position: relative;
   break-inside: avoid;
 }
 
-.cv-entry {
-  grid-template-columns: minmax(0, 1fr) auto;
-  text-wrap: pretty;
+.cv-interests {
+  list-style: none;
+  padding: 0;
 }
 
-.cv-entry-body:only-child {
-  grid-column: 1 / -1;
+.cv-entry::before,
+.cv-interests li::before {
+  content: "⋆";
+  position: absolute;
+  left: -1em;
+  transform: scale(1.35);
 }
 
-.cv-entry + .cv-entry {
-  margin-top: 0.75em;
+.cv-section h2 + :is(.cv-entry, .cv-interests),
+.cv-entry p {
+  margin-top: 0.2em;
 }
 
-.cv-entry-title,
-.cv-paper-title {
-  display: block;
-  text-wrap: pretty;
+.cv-entry + .cv-entry,
+.cv-interests li + li,
+.cv-papers li + li {
+  margin-top: 0.4em;
 }
 
-.cv-date {
-  font-variant-numeric: tabular-nums;
+.cv-date,
+.cv-details,
+.cv-papers strong {
   white-space: nowrap;
 }
 
 .cv-paper-group + .cv-paper-group {
-  margin-top: 1.4em;
-}
-
-.cv-paper-group h3 {
-  margin-bottom: 0.62em;
+  margin-top: 1em;
 }
 
 .cv-papers {
   padding: 0;
-  list-style: none;
 }
 
 .cv-papers li {
-  grid-template-columns: 2.65em minmax(0, 1fr);
-  line-height: 1.48;
+  break-inside: avoid;
+  text-align: justify;
 }
 
-.cv-papers li + li {
-  margin-top: 1.02em;
-}
-
-.cv-papers .cv-authors {
-  margin: 0.15em 0 0.08em;
-  text-wrap: pretty;
-}
-
-.cv-authors strong {
-  font-weight: 620;
-  white-space: nowrap;
+.cv-papers strong {
+  display: inline-block;
 }
 
 .cv-papers cite {
-  display: block;
-  text-wrap: pretty;
+  font-weight: bold;
 }
 
 @media screen and (max-width: 760px) {
@@ -207,32 +184,29 @@ body:has(.cv-page) {
     padding: 1.25rem clamp(1.15rem, 5vw, 2rem) 2.5rem;
   }
 
-  .cv-header {
-    display: block;
-    padding-bottom: 1.15rem;
+  .page-shell.academic-cv-page {
+    --entry-indent: clamp(1.3em, 5vw, 2.2em);
+    width: 100%;
+    font-size: 1.0625rem;
+  }
+
+  .academic-cv-page h1 {
+    font-size: clamp(1.05em, 5.65vw, 1.2em);
+    text-wrap: balance;
+  }
+
+  .cv-interests li,
+  .cv-entry {
+    text-wrap: pretty;
+  }
+
+  .cv-papers li {
+    text-align: left;
+    text-wrap: pretty;
   }
 
   .cv-contact {
-    margin-top: 0.25em;
-    text-align: left;
-  }
-
-  .cv-doc-type {
-    display: none;
-  }
-
-  .cv-section {
-    margin-top: 1.4em;
-  }
-
-  .cv-entry,
-  .cv-papers li {
-    display: block;
-  }
-
-  .cv-date {
-    display: block;
-    margin: 0.15em 0;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -260,17 +234,13 @@ body:has(.cv-page) {
 
 @page academic {
   size: A4;
-  margin: 14mm 14mm 17mm;
+  margin: 25.4mm 19.5mm 19.5mm 25.4mm;
   @top-left { content: ""; }
   @top-center { content: ""; }
   @top-right { content: ""; }
   @bottom-center { content: ""; }
   @bottom-left { content: ""; }
-  @bottom-right {
-    content: counter(page) "   /   " counter(pages);
-    font: 440 9pt "Source Serif 4 Variable", "Times New Roman", Times, serif;
-    color: #000;
-  }
+  @bottom-right { content: ""; }
 }
 
 @media print {
@@ -289,37 +259,29 @@ body:has(.cv-page) {
 
   .page-shell.academic-cv-page {
     page: academic;
-    font-size: 10.5pt;
-    line-height: 1.32;
+    width: 100%;
+    font-size: 10pt;
+    line-height: 1.2;
   }
 
-  .cv-header {
-    padding-bottom: 11pt;
-    gap: 9pt;
+  .academic-cv-page h1 {
+    border-bottom-width: 0.5pt;
   }
 
-  .cv-page h1 {
+  .cv-paper-group:last-child {
+    break-inside: avoid;
+  }
+
+  .resume-page h1 {
     font-size: 19pt;
   }
 
-  .cv-page h2 {
+  .resume-page h2 {
     font-size: 12pt;
     padding-bottom: 2pt;
     border-bottom-width: 0.5pt;
     margin-bottom: 6pt;
   }
 
-  /* Let descriptions use the full line below the title and date. */
-  .cv-entry { row-gap: 0; }
-  .cv-entry-body { display: contents; }
-  .cv-entry .cv-date { grid-area: 1 / 2; }
-  .cv-entry p { grid-column: 1 / -1; }
-  .cv-section { margin-top: 12pt; }
-  .cv-entry + .cv-entry { margin-top: 6pt; }
-  .cv-paper-group + .cv-paper-group { margin-top: 11pt; }
-  .cv-paper-group h3 { margin-bottom: 5pt; }
-  .cv-papers li { line-height: 1.29; }
-  .cv-papers li + li { margin-top: 7pt; }
-  .cv-page :is(h2, h3) { break-after: avoid; }
-  .cv-paper-group:last-child { break-inside: avoid; }
+  .resume-page :is(h2, h3) { break-after: avoid; }
 }
