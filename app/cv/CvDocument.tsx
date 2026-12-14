@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FiDownload, FiGlobe } from "react-icons/fi";
 import PrintCvButton from "./PrintCvButton";
 import "./cv.css";
 
@@ -35,15 +36,20 @@ export function CvDocument({
 }) {
   const doc = documents[version];
   return (
-    <div className={version === "zh" ? "page-shell cv-page resume-page" : "page-shell cv-page"} lang={doc.lang}>
+    <div
+      className={version === "zh" ? "page-shell cv-page resume-page" : "page-shell cv-page academic-cv-page"}
+      lang={doc.lang}
+    >
       <div className="cv-actions" role="group" aria-label={version === "en" ? "Document controls" : "简历操作"}>
-        <a className="cv-control" href={doc.alternate} lang={doc.alternateLang} hrefLang={doc.alternateLang}>
+        <a className="cv-control cv-switch" href={doc.alternate} lang={doc.alternateLang} hrefLang={doc.alternateLang}>
+          <FiGlobe aria-hidden="true" />
           {doc.alternateLabel}
         </a>
+        <PrintCvButton label={doc.printLabel} />
         <a className="cv-control cv-download" href={doc.pdf} download={doc.downloadName}>
+          <FiDownload aria-hidden="true" />
           {doc.downloadLabel}
         </a>
-        <PrintCvButton label={doc.printLabel} />
       </div>
       <main>{children}</main>
     </div>
@@ -59,8 +65,8 @@ export function CvEntry({
 }) {
   return (
     <div className="cv-entry">
-      <div>
-        <strong>{title}</strong>
+      <div className="cv-entry-body">
+        <strong className="cv-entry-title">{title}</strong>
         {children && <p>{children}</p>}
       </div>
       {date && <span className="cv-date">{date}</span>}

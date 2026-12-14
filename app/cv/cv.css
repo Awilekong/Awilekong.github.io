@@ -1,181 +1,267 @@
 body:has(.cv-page) {
-  --text: light-dark(#111318, #fff);
-  --text-light: var(--text);
-  padding-top: 0;
+  padding: 0;
+  background: light-dark(#eef2f1, #0e1718);
 }
 
-.cv-page {
-  max-width: 800px;
-  padding-bottom: 5rem;
-}
-
-.cv-entry {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.cv-label,
-.cv-section h2,
-.cv-page h1 {
-  font-family: "IBM Plex Sans Variable", "IBM Plex Sans", sans-serif;
-}
-
-.cv-label {
-  margin: 0;
-  color: var(--accent);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.cv-page h1 {
-  clear: both;
-  margin: 0.5rem 0 0.15rem;
-  font-size: clamp(2.4rem, 7vw, 3.65rem);
-  font-weight: 550;
-  line-height: 1.15;
-  letter-spacing: -0.045em;
-}
-
-.cv-position {
-  margin: 0.5rem 0;
-  font-size: 1.13rem;
-}
-
-.cv-email {
-  margin: 0;
-  overflow-wrap: anywhere;
+.page-shell.cv-page {
+  --ink: light-dark(#132226, #f8faf8);
+  --pine: light-dark(#095c54, #90e1ce);
+  --line: light-dark(#b6ccc6, #486762);
+  --paper: light-dark(#fff, #182425);
+  --display: Georgia, "Times New Roman", serif;
+  --ui: "IBM Plex Sans Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+  width: min(100% - 3rem, 59rem);
+  padding: 1.7rem 0 4rem;
+  color: var(--ink);
+  font-size: 1.075rem;
+  line-height: 1.48;
 }
 
 .cv-actions {
-  float: right;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0 0 0.65rem 1rem;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
 }
 
 .cv-control {
   display: inline-flex;
   align-items: center;
-  flex: none;
-  gap: 0.5rem;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--card-border);
-  border-radius: 0.4rem;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.9rem;
+  justify-content: center;
+  gap: 0.48em;
+  min-height: 2.65rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 550 0.93rem/1.3 var(--ui);
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.cv-control:hover,
-.cv-control:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+.cv-switch {
+  margin-right: auto;
+}
+
+.cv-control svg {
+  width: 1.15em;
+  height: 1.15em;
 }
 
 .cv-download {
-  font-weight: 600;
-  border-color: currentColor;
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--paper);
 }
 
-.cv-section {
-  margin-top: 2rem;
+.cv-control:is(:hover, :focus-visible) {
+  border-color: var(--pine);
+  text-decoration: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pine) 18%, transparent);
 }
 
-.cv-section h2 {
-  margin: 0 0 0.65rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--divider);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+.cv-page main {
+  background: var(--paper);
+  padding: clamp(2rem, 5.25vw, 3.9rem);
+  border-top: 5px solid var(--pine);
+  box-shadow: 0 2px 5px #10272108, 0 12px 42px #1027210d;
 }
 
-.cv-section p {
+.cv-page :is(h1, h2, h3, p, ul, dl, dd) {
   margin: 0;
 }
 
-.cv-entry + .cv-entry {
-  margin-top: 0.8rem;
+.cv-header,
+.resume-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.7rem;
+  border-bottom: 1.5px solid var(--ink);
 }
 
-.cv-entry p,
-.cv-venue {
-  color: var(--text-light);
+.cv-header h1 {
+  font: 500 clamp(2.7rem, 5.8vw, 3.7rem)/1.08 var(--display);
+  letter-spacing: -0.035em;
+  word-spacing: 0.04em;
+  margin-bottom: 0.22em;
+}
+
+.cv-contact {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.cv-doc-type,
+.cv-paper-group h3 {
+  color: var(--pine);
+  font: 650 0.82em/1.35 var(--ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cv-contact .cv-doc-type {
+  margin-bottom: 0.52em;
+}
+
+.cv-page h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  color: var(--pine);
+  font: 500 1.48em/1.24 var(--display);
+  letter-spacing: -0.018em;
+  margin-bottom: 0.55em;
+}
+
+.cv-page h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.cv-section {
+  margin-top: 1.7em;
+}
+
+.cv-entry,
+.cv-papers li {
+  display: grid;
+  align-items: baseline;
+  gap: 1em;
+  break-inside: avoid;
+}
+
+.cv-entry {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 0.75em;
+}
+
+.cv-entry-title,
+.cv-paper-title {
+  display: block;
+  font-size: 1.04em;
+  font-weight: 655;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .cv-date {
-  flex: none;
-  color: var(--text-light);
-  font-size: 0.9rem;
+  color: var(--pine);
+  font: 580 0.92em/1.4 var(--ui);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.cv-paper-group {
-  margin-top: 1.2rem;
+.cv-paper-group + .cv-paper-group {
+  margin-top: 1.4em;
 }
 
 .cv-paper-group h3 {
-  margin: 0 0 0.5rem;
-  color: var(--text-light);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
+  margin-bottom: 0.95em;
 }
 
 .cv-papers {
-  list-style: none;
-  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .cv-papers li {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  align-items: baseline;
-  line-height: 1.5;
+  grid-template-columns: 2.65em minmax(0, 1fr);
+  line-height: 1.38;
 }
 
 .cv-papers li + li {
-  margin-top: 0.8rem;
+  margin-top: 1.02em;
 }
 
-.cv-paper-title {
-  font-weight: 600;
+.cv-papers .cv-authors {
+  margin: 0.15em 0 0.08em;
+  font-size: 0.96em;
 }
 
-.cv-authors,
-.cv-venue {
-  font-size: 0.96rem;
+.cv-authors strong {
+  font-weight: 720;
+  white-space: nowrap;
 }
 
-@media (max-width: 575px) {
+.cv-papers cite {
+  display: block;
+  font-size: 0.96em;
+  text-wrap: balance;
+}
+
+@media screen and (max-width: 760px) {
+  .page-shell.cv-page {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0;
+  }
+
   .cv-actions {
-    float: none;
-    margin: 0 0 1.25rem;
+    margin: 0;
+    padding: 0.8rem clamp(0.4rem, 3vw, 1.25rem);
+    gap: 0.38rem;
   }
 
-  .cv-entry {
-    gap: 0.5rem;
+  .cv-control {
+    font-size: 0.86rem;
+    padding: 0.48rem 0.65rem;
   }
 
+  .cv-page main {
+    padding: 1.8rem clamp(1.15rem, 5vw, 2rem) 2.5rem;
+    border-top-width: 3px;
+  }
+
+  .cv-header {
+    display: block;
+    padding-bottom: 1.15rem;
+  }
+
+  .cv-contact {
+    margin-top: 0.25em;
+    text-align: left;
+  }
+
+  .cv-doc-type {
+    display: none;
+  }
+
+  .cv-section {
+    margin-top: 1.4em;
+  }
+
+  .cv-entry,
   .cv-papers li {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    display: block;
+  }
+
+  .cv-date {
+    display: block;
+    margin: 0.15em 0;
   }
 }
 
-@page cv {
+@media screen and (max-width: 380px) {
+  .cv-control {
+    font-size: 0.8rem;
+    padding-inline: 0.42rem;
+  }
+
+  .cv-control svg {
+    display: none;
+  }
+}
+
+@page resume {
   size: A4;
-  margin: 12mm 15mm;
-  /* Keep browser-generated titles, dates, and URLs out of the margins. */
+  margin: 13mm 16mm;
   @top-left { content: ""; }
   @top-center { content: ""; }
   @top-right { content: ""; }
@@ -184,13 +270,30 @@ body:has(.cv-page) {
   @bottom-right { content: ""; }
 }
 
+@page academic {
+  size: A4;
+  margin: 14mm 16mm 17mm;
+  @top-left { content: ""; }
+  @top-center { content: ""; }
+  @top-right { content: ""; }
+  @bottom-center { content: ""; }
+  @bottom-left {
+    content: "Pengwei Zhang";
+    font: italic 9pt Georgia, serif;
+    color: #124c45;
+  }
+  @bottom-right {
+    content: counter(page) "   /   " counter(pages);
+    font: 9pt "IBM Plex Sans Variable", sans-serif;
+    color: #124c45;
+  }
+}
+
 @media print {
   body:has(.cv-page) {
-    page: cv;
     color-scheme: light;
-    --text: #111;
-    padding: 0;
     background: white;
+    min-height: 0;
   }
 
   .cv-actions {
@@ -198,27 +301,43 @@ body:has(.cv-page) {
   }
 
   .page-shell.cv-page {
-    --accent: var(--text);
-    --divider: #bbb;
+    --paper: white;
+    --ink: #10191c;
+    --pine: #084f48;
+    --line: #a2bbb5;
     width: 100%;
-    max-width: none;
     padding: 0;
-    color: var(--text);
-    font-size: 10pt;
+    print-color-adjust: exact;
+  }
+
+  .cv-page main {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .page-shell.academic-cv-page {
+    page: academic;
+    font-size: 10.5pt;
     line-height: 1.35;
   }
 
-  .cv-page h1 { font-size: 24pt; }
-  .cv-label, .cv-date, .cv-paper-group h3 { font-size: 9pt; }
-  .cv-position { font-size: 11pt; }
-  .cv-section { margin-top: 11pt; }
-  .cv-section h2 { margin-bottom: 4pt; padding-bottom: 2pt; font-size: 13pt; }
-  .cv-paper-group { margin-top: 7pt; }
-  .cv-paper-group h3 { margin-bottom: 3pt; }
-  .cv-authors, .cv-venue { font-size: 9.5pt; }
-  .cv-papers li { line-height: 1.3; }
-  .cv-papers li + li, .cv-entry + .cv-entry { margin-top: 5pt; }
+  .cv-header {
+    padding-bottom: 11pt;
+    gap: 9pt;
+  }
 
-  .cv-entry, .cv-papers li { break-inside: avoid; }
-  .cv-section h2, .cv-paper-group h3 { break-after: avoid; }
+  .cv-header h1 {
+    font-size: 31pt;
+  }
+
+  .cv-section { margin-top: 14pt; }
+  .cv-section h2 { font-size: 15pt; margin-bottom: 6pt; }
+  .cv-entry + .cv-entry { margin-top: 6pt; }
+  .cv-paper-group + .cv-paper-group { margin-top: 11pt; }
+  .cv-paper-group h3 { margin-bottom: 5pt; }
+  .cv-papers li { line-height: 1.29; }
+  .cv-papers li + li { margin-top: 7pt; }
+  .cv-page :is(h2, h3) { break-after: avoid; }
+  .cv-paper-group:last-child { break-inside: avoid; }
 }

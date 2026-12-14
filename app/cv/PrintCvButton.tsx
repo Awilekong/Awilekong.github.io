@@ -1,11 +1,11 @@
 "use client";
 
-import { FaPrint } from "react-icons/fa6";
+import { FiPrinter } from "react-icons/fi";
 
 export default function PrintCvButton({ label }: { label: string }) {
   return (
     <button type="button" className="cv-control" onClick={() => window.print()}>
-      <FaPrint aria-hidden="true" /> {label}
+      <FiPrinter aria-hidden="true" /> {label}
     </button>
   );
 }

@@ -40,31 +40,35 @@ export default function CVPage() {
   return (
     <CvDocument version="en">
       <header className="cv-header">
-        <p className="cv-label">Curriculum Vitae</p>
-        <h1>Pengwei Zhang</h1>
-        <p className="cv-position">Ph.D. Student · Institute of Automation, Chinese Academy of Sciences</p>
-        <p className="cv-email">{contactEmail}</p>
+        <div>
+          <h1>Pengwei Zhang</h1>
+          <p>Ph.D. Student · Institute of Automation, Chinese Academy of Sciences</p>
+        </div>
+        <div className="cv-contact">
+          <p className="cv-doc-type">Curriculum Vitae</p>
+          <p>{contactEmail}</p>
+        </div>
       </header>
+
       <section className="cv-section" id="research">
         <h2>Research Interests</h2>
         <p>
-          I study how robots use vision, touch, and force feedback to align and
-          assemble parts when contact is hard to see. My work focuses on
-          imitation learning for precision insertion and on tactile representations
-          for vision-language-action models.
+          I study how robots use vision, touch, and force to assemble parts when contact is hidden
+          from view. My work focuses on tactile sensing in vision-language-action models and
+          imitation learning for precision insertion.
         </p>
       </section>
 
       <section className="cv-section" id="education">
         <h2>Education &amp; Training</h2>
-        <CvEntry title="Institute of Automation, Chinese Academy of Sciences" date="Present">
+        <CvEntry title="Institute of Automation, Chinese Academy of Sciences">
           Ph.D. student, supervised by Prof. Long Cheng.
         </CvEntry>
-        <CvEntry title="Zhongguancun Academy" date="Present">
+        <CvEntry title="Zhongguancun Academy">
           Joint doctoral training with Prof. Ce Hao.
         </CvEntry>
         <CvEntry title="Beijing Jiaotong University">
-          Bachelor’s degree in Automation. Ranked first in the major over the first three years.
+          Bachelor’s degree in Automation. Ranked first in the major over the first three years, averaging 92.6/100.
         </CvEntry>
       </section>
 
@@ -80,7 +84,7 @@ export default function CVPage() {
                   <div>
                     <strong className="cv-paper-title">{paper.title}</strong>
                     <p className="cv-authors">{paper.authors}</p>
-                    <p className="cv-venue"><cite>{paper.venue}</cite></p>
+                    <cite>{paper.venue.replace(/, \d{4}$/, "")}</cite>
                   </div>
                 </li>
               ))}
@@ -91,15 +95,15 @@ export default function CVPage() {
 
       <section className="cv-section" id="projects">
         <h2>Research Projects</h2>
-        <CvEntry title="FINEST" date="2026">
-          A benchmark for submillimeter insertion. Across ten tasks, it tests
-          how robots recover from misalignment using exploratory demonstrations
-          and force feedback.
+        <CvEntry title="FINEST · Submillimeter robotic insertion" date="2026">
+          We built a benchmark of 10 insertion tasks with 7,500 demonstrations and compared five
+          policies to study how exploratory motions and wrist force feedback help robots
+          recover from misalignment.
         </CvEntry>
-        <CvEntry title="ResTacVLA" date="2026">
-          A manipulation policy that compares the tactile signal a robot expects
-          from vision with what it actually feels. The difference helps the robot
-          detect contact that vision alone misses.
+        <CvEntry title="ResTacVLA · Vision and touch for contact-rich manipulation" date="2026">
+          We used the difference between predicted and measured touch to detect unexpected
+          contact. Across five real-world tasks, mean success rose from 28.2% with vision alone
+          to 62.8% with ResTacVLA.
         </CvEntry>
       </section>
 
@@ -109,7 +113,7 @@ export default function CVPage() {
           IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).
         </CvEntry>
         <CvEntry title="Zhixing Scholarship and Xiaomi Special Scholarship" date="2024">
-          Undergraduate scholarships, Beijing Jiaotong University.
+          Beijing Jiaotong University.
         </CvEntry>
         <CvEntry title="Star of Self-Strengthening" date="2024">
           Beijing Jiaotong University.
@@ -118,14 +122,14 @@ export default function CVPage() {
 
       <section className="cv-section" id="media">
         <h2>Selected Media Coverage</h2>
-        <CvEntry title="Robots Are Learning to Feel" date="Sep 2026">
-          IEEE Spectrum · Coverage of ResTacVLA and its use of unexpected tactile signals.
+        <CvEntry title="IEEE Spectrum" date="Sep 2026">
+          “Robots Are Learning to Feel” featured ResTacVLA and its use of unexpected tactile signals.
         </CvEntry>
-        <CvEntry title="Research spotlight on ResTacVLA" date="Jul 2026">
-          Zhongguancun Academy · Research feature on combining vision and touch for manipulation.
+        <CvEntry title="Zhongguancun Academy" date="Jul 2026">
+          Research spotlight on how ResTacVLA combines vision and touch for robotic manipulation.
         </CvEntry>
-        <CvEntry title="Undergraduate research and service at Beijing Jiaotong University" date="Jul 2024">
-          Beijing Daily · Student profile by Beijing Jiaotong University.
+        <CvEntry title="Beijing Daily" date="Jul 2024">
+          Profile of my undergraduate research and volunteer work, written by Beijing Jiaotong University.
         </CvEntry>
       </section>
 
@@ -135,16 +139,14 @@ export default function CVPage() {
           IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)<br />
           IEEE International Conference on Robotics and Automation (ICRA)
         </CvEntry>
-        <CvEntry title="Journal reviewer">
-          IEEE Robotics and Automation Letters (RA-L)
-        </CvEntry>
+        <CvEntry title="Journal reviewer">IEEE Robotics and Automation Letters (RA-L)</CvEntry>
       </section>
 
       <section className="cv-section" id="service">
         <h2>University Service</h2>
         <CvEntry title="Student volunteer team lead, Beijing Jiaotong University">
           Coordinated volunteers for Winter Olympics activities and alumni events.
-          The team received the university’s second prize for volunteer service in 2022.
+          Our team received the university’s second prize for volunteer service in 2022.
         </CvEntry>
       </section>
     </CvDocument>
