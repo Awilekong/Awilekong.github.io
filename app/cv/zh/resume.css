@@ -1,17 +1,17 @@
 .page-shell.resume-page {
   width: min(100% - 3rem, 55rem);
-  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: var(--ui);
   font-size: 1.0625rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.7;
+}
+
+.resume-page :is(h3, dt) {
+  font-weight: 500;
 }
 
 .resume-contact {
   text-align: right;
-}
-
-.resume-email {
-  font-family: var(--ui);
 }
 
 .resume-experience,
@@ -93,15 +93,13 @@
   .page-shell.resume-page {
     page: resume;
     /* PingFang can map common characters to lookalike radicals in Chrome's PDF text layer. */
-    --ui: "IBM Plex Sans Variable", "Arial Unicode MS", "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
     width: 100%;
-    font-family: var(--ui);
+    font-family: "Helvetica Neue", Arial, "Arial Unicode MS", "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
     font-size: 10.75pt;
     line-height: 1.72;
   }
 
   .resume-header { padding-bottom: 10pt; }
-  .resume-page :is(h3, dt) { font-weight: 500; }
   .resume-project + .resume-project { margin-top: 17pt; }
   .project-credit { font-size: 10pt; }
   .project-tasks li + li { margin-top: 4pt; }
